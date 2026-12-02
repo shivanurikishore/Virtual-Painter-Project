@@ -7,6 +7,7 @@ import os
 # ================= INITIALIZATION =================
 
 mp_hands = mp.solutions.hands
+mp_drawing = mp.solutions.drawing_utils
 
 hands = mp_hands.Hands(
     max_num_hands=1,
@@ -178,6 +179,25 @@ while True:
     if results.multi_hand_landmarks:
 
         for hand_landmarks in results.multi_hand_landmarks:
+
+            # ================= CONNECT ALL 21 LANDMARKS =================
+
+            mp_drawing.draw_landmarks(
+                frame,
+                hand_landmarks,
+                mp_hands.HAND_CONNECTIONS,
+
+                landmark_drawing_spec=mp_drawing.DrawingSpec(
+                    color=(0, 255, 0),
+                    thickness=3,
+                    circle_radius=5
+                ),
+
+                connection_drawing_spec=mp_drawing.DrawingSpec(
+                    color=(255, 0, 255),
+                    thickness=4
+                )
+            )
 
             landmark = hand_landmarks.landmark
 
